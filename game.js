@@ -70,5 +70,12 @@
   function startAudio(){bgm.volume=.5;bgm.play().catch(()=>{});} let muted=false;audioBtn.addEventListener('click',()=>{muted=!muted;bgm.muted=muted;audioBtn.textContent=muted?'🔇 Muted':'🔊 Audio';if(!muted)startAudio();});
   fullscreenBtn.addEventListener('click',()=>{if(!document.fullscreenElement)gameWrap.requestFullscreen?.();else document.exitFullscreen?.();});
 
+  // Responsive/mobile safety: avoid stuck movement after rotations, tab switches or interrupted touches.
+  const clearInput=()=>keys.clear();
+  addEventListener('blur',clearInput);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInput();});
+  addEventListener('orientationchange',clearInput);
+  addEventListener('resize',()=>{ canvas.focus?.({preventScroll:true}); }, {passive:true});
+
   let last=performance.now();function loop(now){let dt=Math.min((now-last)/1000,.05);last=now;update(dt);draw();requestAnimationFrame(loop);}reset();requestAnimationFrame(loop);
 })();
