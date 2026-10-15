@@ -1,0 +1,25 @@
+:root { color-scheme: dark; --cyan:#00ffff; --bg:#03030a; --panel:#070719; }
+* { box-sizing: border-box; }
+html, body { margin:0; min-height:100%; background:radial-gradient(circle at 50% 10%, #0b1530 0, #050713 35%, #020207 75%); color:#eafcff; font-family:Consolas, Monaco, "Courier New", monospace; }
+body { min-height:100vh; display:grid; place-items:center; padding:16px; }
+.shell { width:min(100%, 1000px); }
+.topbar { display:flex; align-items:end; justify-content:space-between; gap:16px; margin:0 0 10px; }
+.topbar h1 { margin:0; color:var(--cyan); letter-spacing:.08em; font-size:clamp(22px, 3vw, 34px); text-shadow:0 0 16px rgba(0,255,255,.35); }
+.topbar p { margin:2px 0 0; color:#78b6d6; font-size:13px; }
+.actions { display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
+button { border:1px solid #22c5d9; background:#07121c; color:#dfffff; font:inherit; border-radius:8px; padding:8px 11px; cursor:pointer; box-shadow:0 0 0 1px rgba(0,255,255,.08) inset; touch-action:none; }
+button:hover { background:#0c2433; }
+.game-wrap { position:relative; border:1px solid #16d7ee; border-radius:12px; overflow:hidden; background:#02020a; box-shadow:0 0 35px rgba(0,180,255,.18); }
+canvas { display:block; width:100%; height:auto; aspect-ratio:9/7; background:#03030a; image-rendering:auto; outline:none; }
+.help { text-align:center; color:#8aa9b4; font-size:12px; margin:10px 0 0; }
+.touch-controls { display:none; position:absolute; inset:0; pointer-events:none; align-items:flex-end; justify-content:space-between; padding:16px; }
+.touch-controls button { pointer-events:auto; user-select:none; -webkit-user-select:none; min-width:54px; min-height:48px; background:rgba(2,15,25,.65); backdrop-filter:blur(3px); }
+.dpad { display:grid; gap:5px; justify-items:center; }
+.dpad > div { display:flex; gap:5px; }
+.fire { width:86px; height:86px; border-radius:50%; color:#ffd54a; border-color:#ffd54a; font-weight:bold; }
+@media (hover:none), (max-width:760px) {
+  body { padding:6px; align-items:start; }
+  .topbar { align-items:center; }
+  .touch-controls { display:flex; }
+  .help { font-size:11px; }
+}

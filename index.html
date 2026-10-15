@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#03030a" />
+  <title>VOID STRYKER</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <h1>VOID STRYKER</h1>
+        <p>Browser Edition</p>
+      </div>
+      <div class="actions">
+        <button id="audioBtn" type="button">🔊 Audio</button>
+        <button id="fullscreenBtn" type="button">⛶ Fullscreen</button>
+      </div>
+    </header>
+
+    <section class="game-wrap" id="gameWrap" aria-label="Void Stryker game">
+      <canvas id="game" width="900" height="700"></canvas>
+      <div class="touch-controls" aria-hidden="true">
+        <div class="dpad">
+          <button data-key="ArrowUp">▲</button>
+          <div><button data-key="ArrowLeft">◀</button><button data-key="ArrowDown">▼</button><button data-key="ArrowRight">▶</button></div>
+        </div>
+        <button class="fire" data-key="Space">FIRE</button>
+      </div>
+    </section>
+
+    <p class="help">Move: WASD / Arrow Keys · Shoot: Space · Pause: P / Esc · Enter: Start / Restart</p>
+  </main>
+
+  <audio id="bgm" src="bgm.mp3" loop preload="auto"></audio>
+  <script src="game.js"></script>
+</body>
+</html>
